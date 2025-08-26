@@ -1,0 +1,30 @@
+{
+  "name": "logseq-task-drop",
+  "version": "0.1.0",
+  "description": "Logseq плагин: при отметке задачи DONE перемещает её в конец списка родителя",
+  "main": "dist/index.js",
+  "author": "",
+  "license": "MIT",
+  "logseq": {
+    "id": "logseq-task-drop",
+    "title": "Task Drop: DONE to Bottom",
+    "icon": "assets/icon.svg"
+  },
+  "scripts": {
+    "build": "rimraf dist && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.js --external:@logseq/libs --target=es2019",
+    "dev": "esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.js --external:@logseq/libs --target=es2019 --watch",
+    "lint": "eslint \"src/**/*.{ts,tsx}\""
+  },
+  "dependencies": {
+    "@logseq/libs": "^0.0.17"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "esbuild": "^0.21.5",
+    "eslint": "^8.57.0",
+    "rimraf": "^6.0.1",
+    "typescript": "5.5.4"
+  }
+}
+
